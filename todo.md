@@ -70,3 +70,7 @@
 - [x] Tabela de carrinho
 - [x] Tabela de conquistas
 - [x] Tabela de jogos jogados pelo usuário
+
+
+## Bugs e Correções
+- [x] Corrigir tags <a> aninhadas na página Home

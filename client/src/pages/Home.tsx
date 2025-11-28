@@ -138,18 +138,14 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
             <Button size="lg" asChild className="border-glow">
               <Link href="/jogos">
-                <a className="flex items-center">
-                  <Gamepad2 className="mr-2 h-5 w-5" />
-                  Explorar Jogos
-                </a>
+                <Gamepad2 className="mr-2 h-5 w-5" />
+                Explorar Jogos
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
               <Link href="/mercado">
-                <a className="flex items-center">
-                  <ShoppingCart className="mr-2 h-5 w-5" />
-                  Ver Mercado
-                </a>
+                <ShoppingCart className="mr-2 h-5 w-5" />
+                Ver Mercado
               </Link>
             </Button>
           </div>
@@ -233,7 +229,7 @@ export default function Home() {
                         </div>
                         <Button asChild className="w-full md:w-auto">
                           <Link href={section.href}>
-                            <a>Acessar {section.title}</a>
+                            Acessar {section.title}
                           </Link>
                         </Button>
                       </div>
@@ -257,10 +253,8 @@ export default function Home() {
           </p>
           <Button size="lg" asChild className="border-glow">
             <Link href="/comunidade">
-              <a className="flex items-center">
-                <Users className="mr-2 h-5 w-5" />
-                Entrar na Comunidade
-              </a>
+              <Users className="mr-2 h-5 w-5" />
+              Entrar na Comunidade
             </Link>
           </Button>
         </div>
