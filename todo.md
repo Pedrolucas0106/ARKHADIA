@@ -74,3 +74,4 @@
 
 ## Bugs e Correções
 - [x] Corrigir tags <a> aninhadas na página Home
+- [x] Corrigir tags <a> aninhadas no Navbar e Footer

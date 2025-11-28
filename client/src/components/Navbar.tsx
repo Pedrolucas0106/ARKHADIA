@@ -49,11 +49,9 @@ export default function Navbar() {
       <div className="container flex h-16 items-center justify-between">
         {/* Logo */}
         <Link href="/">
-          <a className="flex items-center space-x-2">
-            <h1 className="text-2xl font-bold text-gradient-primary glow-primary">
-              ARKHADIA
-            </h1>
-          </a>
+          <h1 className="text-2xl font-bold text-gradient-primary glow-primary flex items-center space-x-2">
+            ARKHADIA
+          </h1>
         </Link>
 
         {/* Desktop Navigation */}
@@ -62,15 +60,15 @@ export default function Navbar() {
             const Icon = item.icon;
             const isActive = location === item.href;
             return (
-              <Link key={item.href} href={item.href}>
-                <a
-                  className={`flex items-center space-x-2 text-sm font-medium transition-colors hover:text-primary ${
-                    isActive ? "text-primary" : "text-muted-foreground"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                </a>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex items-center space-x-2 text-sm font-medium transition-colors hover:text-primary ${
+                  isActive ? "text-primary" : "text-muted-foreground"
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                <span>{item.label}</span>
               </Link>
             );
           })}
@@ -93,16 +91,16 @@ export default function Navbar() {
 
           {isAuthenticated && (
             <>
-              <Link href="/favoritos">
-                <Button variant="ghost" size="icon" title="Favoritos">
+              <Button asChild variant="ghost" size="icon" title="Favoritos">
+                <Link href="/favoritos">
                   <Heart className="h-5 w-5" />
-                </Button>
-              </Link>
-              <Link href="/carrinho">
-                <Button variant="ghost" size="icon" title="Carrinho">
+                </Link>
+              </Button>
+              <Button asChild variant="ghost" size="icon" title="Carrinho">
+                <Link href="/carrinho">
                   <ShoppingCart className="h-5 w-5" />
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </>
           )}
 
@@ -115,11 +113,9 @@ export default function Navbar() {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <DropdownMenuItem asChild>
-                  <Link href="/perfil">
-                    <a className="flex items-center w-full">
-                      <User className="mr-2 h-4 w-4" />
-                      Perfil
-                    </a>
+                  <Link href="/perfil" className="flex items-center w-full">
+                    <User className="mr-2 h-4 w-4" />
+                    Perfil
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={handleLogout}>
@@ -130,7 +126,7 @@ export default function Navbar() {
             </DropdownMenu>
           ) : (
             <Button asChild>
-              <a href={getLoginUrl()}>Entrar</a>
+              <Link href={getLoginUrl()}>Entrar</Link>
             </Button>
           )}
         </div>
@@ -158,16 +154,16 @@ export default function Navbar() {
               const Icon = item.icon;
               const isActive = location === item.href;
               return (
-                <Link key={item.href} href={item.href}>
-                  <a
-                    className={`flex items-center space-x-3 text-sm font-medium transition-colors hover:text-primary py-2 ${
-                      isActive ? "text-primary" : "text-muted-foreground"
-                    }`}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <Icon className="h-5 w-5" />
-                    <span>{item.label}</span>
-                  </a>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center space-x-3 text-sm font-medium transition-colors hover:text-primary py-2 ${
+                    isActive ? "text-primary" : "text-muted-foreground"
+                  }`}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <Icon className="h-5 w-5" />
+                  <span>{item.label}</span>
                 </Link>
               );
             })}
@@ -193,36 +189,24 @@ export default function Navbar() {
 
               {isAuthenticated ? (
                 <>
-                  <Link href="/favoritos">
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
+                  <Button asChild variant="ghost" className="w-full justify-start">
+                    <Link href="/favoritos" onClick={() => setMobileMenuOpen(false)}>
                       <Heart className="mr-2 h-5 w-5" />
                       Favoritos
-                    </Button>
-                  </Link>
-                  <Link href="/carrinho">
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
+                    </Link>
+                  </Button>
+                  <Button asChild variant="ghost" className="w-full justify-start">
+                    <Link href="/carrinho" onClick={() => setMobileMenuOpen(false)}>
                       <ShoppingCart className="mr-2 h-5 w-5" />
                       Carrinho
-                    </Button>
-                  </Link>
-                  <Link href="/perfil">
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
+                    </Link>
+                  </Button>
+                  <Button asChild variant="ghost" className="w-full justify-start">
+                    <Link href="/perfil" onClick={() => setMobileMenuOpen(false)}>
                       <User className="mr-2 h-5 w-5" />
                       Perfil
-                    </Button>
-                  </Link>
+                    </Link>
+                  </Button>
                   <Button
                     variant="ghost"
                     className="w-full justify-start"
@@ -237,7 +221,7 @@ export default function Navbar() {
                 </>
               ) : (
                 <Button asChild className="w-full">
-                  <a href={getLoginUrl()}>Entrar</a>
+                  <Link href={getLoginUrl()}>Entrar</Link>
                 </Button>
               )}
             </div>
